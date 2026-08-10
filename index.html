@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Satyam Enterprises - Temple Stone Cutting, Polishing & Carving | Ahraura, Chunar</title>
+  <meta name="description" content="Satyam Enterprises — Specialist in temple stone cutting, calibrated surface polishing, ornate mandir carving, and industrial job work in Ahraura, Chunar, Mirzapur, U.P.">
+
+  <!-- Favicon: Official Satyam Enterprises Seal Logo -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo_transparent.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="logo_transparent.png">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Three.js, Heavy Industrial 3D Machinery Engine & Capability Diagrams -->
+  <script src="three.min.js"></script>
+  <script type="module" src="hero-saw.bundle.js"></script>
+  <script src="capabilities-3d.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Grotesk', monospace;
+
+      /* Authentic Architectural Stone & Graphite Palette */
+      --bg-ground: #fbf9f5;
+      --bg-ground-alt: #f4efe6;
+      --bg-surface: #ffffff;
+      --bg-card: #f8f5ee;
+      --border-subtle: #e6dfd3;
+      --border-strong: #d2c6b4;
+
+      --text-ink: #16171b;
+      --text-muted: #6b6359;
+      --text-light: #8e8376;
+
+      --color-terracotta: #823b26;
+      --color-terracotta-hover: #6b2f1e;
+      --color-ochre: #b4753c;
+      --color-amber: #d97706;
+      --color-whatsapp: #25d366;
+      --color-whatsapp-hover: #20bd5a;
+
+      --shadow-soft: 0 4px 20px -2px rgba(22, 23, 27, 0.05);
+      --shadow-hover: 0 16px 36px -4px rgba(22, 23, 27, 0.1);
+      --shadow-modal: 0 24px 60px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-ground);
+      color: var(--text-ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 1. MINIMALIST LUXURY HEADER */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 500;
+      background: rgba(251, 249, 245, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+    }
+    .brand-logo-img:hover {
+      transform: scale(1.05);
+    }
+    .brand-text-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .brand-nav-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--text-ink);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .brand-nav-sub {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--color-terracotta);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Desktop Navigation Links */
+    .nav-menu-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-link {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: var(--color-terracotta);
+    }
+
+    /* Action Icons (Call & WhatsApp) */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .action-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .action-icon-circle:hover {
+      transform: scale(1.08);
+    }
+    .btn-call-action {
+      background: var(--color-terracotta);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(130, 59, 38, 0.3);
+    }
+    .btn-call-action:hover {
+      background: var(--color-terracotta-hover);
+      box-shadow: 0 6px 16px rgba(130, 59, 38, 0.4);
+    }
+    .btn-wa-action {
+      background: var(--color-whatsapp);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .btn-wa-action:hover {
+      background: var(--color-whatsapp-hover);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+    }
+
+    /* 2. PINNED 3D STONE CUTTING EXPERIENCE (SCROLL DRIVEN) */
+    .hero-scroll-container {
+      position: relative;
+      height: 320vh; /* Scroll length for cutting animation */
+      width: 100%;
+      background: var(--bg-primary);
+    }
+
+    .sticky-canvas-wrapper {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    #canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      touch-action: pan-y !important;
+    }
+
+    #canvas-container canvas {
+      touch-action: pan-y !important;
+    }
+
+    /* On mobile and touch screens, pass touch gestures through to page scroll so finger swipes scroll smoothly */
+    @media (max-width: 900px), (pointer: coarse) {
+      #canvas-container {
+        pointer-events: none;
+      }
+    }
+
+    /* Clean Minimal Scroll Cue at bottom of 3D Hero */
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(20, 24, 31, 0.88);
+      color: #f0f3f6;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 0 16px rgba(92, 179, 170, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: floatCue 2.5s infinite ease-in-out;
+      transition: opacity 0.35s ease;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    @keyframes floatCue {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -5px); }
+    }
+
+    .scroll-mouse-anim {
+      width: 14px;
+      height: 22px;
+      border: 2px solid #5cb3aa;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .scroll-dot {
+      width: 2px;
+      height: 5px;
+      background: #5cb3aa;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      border-radius: 2px;
+      animation: scrollDownDot 1.4s infinite;
+    }
+
+    @keyframes scrollDownDot {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(7px); opacity: 0; }
+    }
+
+    /* 3. CAPABILITIES SECTION (4 CARDS, REAL PHOTOGRAPHY, 1 LINE PER CARD) */
+    .capabilities-section {
+      position: relative;
+      z-index: 50;
+      padding: 100px 32px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-header-wrap {
+      max-width: 1260px;
+      margin: 0 auto 54px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-terracotta);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.8vw, 42px);
+      font-weight: 800;
+      color: var(--text-ink);
+      line-height: 1.15;
+    }
+    .section-desc-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.5;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .capability-card {
+      background: var(--bg-ground);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s;
+    }
+    .capability-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-terracotta);
+    }
+
+    /* 3D Interactive Animated Diagram Card Viewport */
+    .cap-3d-wrapper {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fbf9f5 0%, #f4efe6 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .cap-3d-wrapper canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      pointer-events: none;
+      touch-action: pan-y !important;
+    }
+    .cap-3d-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-terracotta);
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .cap-content-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    /* Exactly one crisp statement per card */
+    .cap-statement {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-weight: 450;
+      margin-bottom: 14px;
+    }
+
+    .cap-cta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+    .cap-cta-link {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--color-terracotta);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s ease;
+    }
+    .cap-cta-link:hover {
+      gap: 9px;
+    }
+
+    /* 4. WORKS ARCHIVE GALLERY (INFINITE AUTO-SCROLL MARQUEE) */
+    .gallery-section {
+      padding: 90px 0;
+      background: var(--bg-ground);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .gallery-top-bar {
+      padding: 0 32px 32px;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .gallery-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 12px 0;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      animation: marquee-scroll 48s linear infinite;
+      cursor: grab;
+    }
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .carousel-slide-item {
+      width: 320px;
+      height: 220px;
+      flex-shrink: 0;
+      background: #1e1b19;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    }
+    .carousel-slide-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-terracotta);
+    }
+    .slide-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .carousel-slide-item:hover .slide-media {
+      transform: scale(1.06);
+    }
+
+    /* 5. MATERIAL ENGINEERING SPECIFICATIONS (CHUNAR STONE) */
+    .specs-section {
+      padding: 90px 32px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .specs-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .spec-card {
+      background: var(--bg-ground);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 28px 24px;
+      border-left: 3px solid var(--color-terracotta);
+      transition: transform 0.25s ease;
+    }
+    .spec-card:hover {
+      transform: translateY(-4px);
+    }
+    .spec-value {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+    .spec-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--color-terracotta);
+      margin-bottom: 8px;
+    }
+    .spec-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 6. REGISTERED PLANT & OFFICE MEGA FOOTER */
+    .site-footer {
+      background: #121316;
+      color: #ede8e1;
+      padding: 80px 32px 40px;
+      border-top: 3px solid var(--color-terracotta);
+      position: relative;
+    }
+    .footer-container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .footer-masthead {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-logo-img {
+      height: 52px;
+      width: auto;
+      border-radius: 50%;
+    }
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .footer-action-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-pill-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 28px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .footer-pill-btn:hover {
+      transform: scale(1.05);
+    }
+    .pill-call-theme {
+      background: var(--color-terracotta);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(130, 59, 38, 0.4);
+    }
+    .pill-wa-theme {
+      background: var(--color-whatsapp);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    }
+
+    .footer-columns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      margin-bottom: 60px;
+    }
+    .footer-col-heading {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
+      border-left: 2px solid var(--color-terracotta);
+      padding-left: 10px;
+    }
+    .footer-body-text {
+      font-size: 13px;
+      color: #a49e97;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .footer-tag-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #f59e0b;
+      margin-top: 6px;
+    }
+    .footer-link-list {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-link-list li {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-link-list li::before {
+      content: '—';
+      color: var(--color-terracotta);
+    }
+
+    .footer-legal-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: #7b7670;
+    }
+
+    /* 7. FLOATING ACTION DOCK (PHONES) */
+    .floating-action-dock {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dock-fab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dock-fab-btn:hover {
+      transform: scale(1.12);
+    }
+    .fab-call { background: var(--color-terracotta); }
+    .fab-wa { background: var(--color-whatsapp); }
+
+    /* 8. FULLSCREEN LIGHTBOX MODAL */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-modal.active {
+      display: flex;
+    }
+    .lightbox-card {
+      max-width: 860px;
+      width: 100%;
+      background: #16171b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #332d28;
+      box-shadow: var(--shadow-modal);
+    }
+    .lightbox-target-img {
+      width: 100%;
+      max-height: 58vh;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox-content {
+      padding: 24px 28px;
+      color: #ffffff;
+    }
+
+    /* RESPONSIVE BREAKPOINTS (MOBILE FIRST AUDIT) */
+    @media (max-width: 1024px) {
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+      .specs-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-columns-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-nav {
+        padding: 0 16px;
+      }
+      .nav-menu-links {
+        display: none; /* Hide desktop menu on mobile for pure clarity */
+      }
+      .brand-nav-title {
+        font-size: 13.5px;
+        letter-spacing: 1.1px;
+      }
+      .brand-nav-sub {
+        font-size: 7.5px;
+        letter-spacing: 0.8px;
+      }
+      .hero-scroll-container {
+        height: 280vh; /* Smooth responsive scroll length on mobile */
+      }
+      .hero-scroll-cue {
+        bottom: 24px;
+        padding: 8px 16px;
+        font-size: 11px;
+      }
+      .capabilities-section, .gallery-section, .specs-section, .site-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .specs-inner {
+        grid-template-columns: 1fr;
+      }
+      .footer-columns-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-masthead {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* 0. PRELOADER: ROTATING CIRCULAR SAW BLADE WITH LOADING PERCENTAGE */
+    #page-preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999999;
+      background: var(--bg-ground, #fbf9f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s ease;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    #page-preloader.preloader-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-saw-wrapper {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .saw-blade-spinner {
+      width: 68px;
+      height: 68px;
+      animation: saw-spin 1.2s linear infinite;
+      filter: drop-shadow(0 4px 14px rgba(22, 23, 27, 0.12));
+    }
+    @keyframes saw-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .preloader-data-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .preloader-percent {
+      font-family: var(--font-mono, monospace);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-ink, #16171b);
+    }
+    .preloader-subtext {
+      font-family: var(--font-mono, monospace);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--color-terracotta, #823b26);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE PRELOADER: ROTATING CIRCULAR SAW BLADE WITH LOADING PERCENTAGE -->
+  <div id="page-preloader" aria-live="polite" aria-label="Loading Satyam Enterprises">
+    <div class="preloader-saw-wrapper">
+      <svg class="saw-blade-spinner" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Steel Core Disc -->
+        <circle cx="50" cy="50" r="42" fill="#eae4db" stroke="#948b7d" stroke-width="1.5"/>
+        <!-- Concentric Machining Rings -->
+        <circle cx="50" cy="50" r="33" fill="none" stroke="#cfc7ba" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="50" cy="50" r="23" fill="none" stroke="#cfc7ba" stroke-width="1"/>
+        <!-- Laser Expansion Slots / J-Slots (4 Relief Cuts with Stress-Relief Keyholes) -->
+        <path d="M50 16 L50 25 A 2.2 2.2 0 1 0 50 30 A 2.2 2.2 0 1 0 50 25" stroke="#823b26" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M84 50 L75 50 A 2.2 2.2 0 1 0 70 50 A 2.2 2.2 0 1 0 75 50" stroke="#823b26" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M50 84 L50 75 A 2.2 2.2 0 1 0 50 70 A 2.2 2.2 0 1 0 50 75" stroke="#823b26" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M16 50 L25 50 A 2.2 2.2 0 1 0 30 50 A 2.2 2.2 0 1 0 25 50" stroke="#823b26" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Diamond Segmented Outer Teeth Rim (Brazed Diamond Segments with Relief Gullets) -->
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#b4753c" stroke-width="5" stroke-dasharray="7 2" stroke-linecap="butt"/>
+        <!-- Brass Center Arbor Mounting Collar / Flange -->
+        <circle cx="50" cy="50" r="14" fill="#d97706" fill-opacity="0.22" stroke="#b4753c" stroke-width="2"/>
+        <!-- Drive Pin Bolt Holes -->
+        <circle cx="50" cy="41" r="1.8" fill="#4a5568"/>
+        <circle cx="59" cy="50" r="1.8" fill="#4a5568"/>
+        <circle cx="50" cy="59" r="1.8" fill="#4a5568"/>
+        <circle cx="41" cy="50" r="1.8" fill="#4a5568"/>
+        <!-- Center Drive Arbor Bore Hole (Hollow) -->
+        <circle cx="50" cy="50" r="6" fill="#fbf9f5" stroke="#4a5568" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="preloader-data-block">
+      <div id="preloader-percent" class="preloader-percent">0%</div>
+      <div class="preloader-subtext">INITIALIZING</div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      let percent = 0;
+      const percentEl = document.getElementById('preloader-percent');
+      const preloader = document.getElementById('page-preloader');
+      let isReady = false;
+
+      function markReady() {
+        isReady = true;
+      }
+
+      if (document.readyState === 'complete') {
+        markReady();
+      } else {
+        window.addEventListener('load', markReady);
+      }
+
+      // Minimum visual show time: after 400ms allow completing even if load was instant
+      const minTimer = setTimeout(function() {
+        isReady = true;
+      }, 500);
+
+      const interval = setInterval(function() {
+        if (!isReady) {
+          if (percent < 88) {
+            percent += Math.floor(Math.random() * 5) + 3;
+            if (percent > 88) percent = 88;
+            if (percentEl) percentEl.textContent = percent + '%';
+          }
+        } else {
+          percent += 10;
+          if (percent >= 100) {
+            percent = 100;
+            if (percentEl) percentEl.textContent = '100%';
+            clearInterval(interval);
+            clearTimeout(minTimer);
+            setTimeout(function() {
+              if (preloader) {
+                preloader.classList.add('preloader-hidden');
+                setTimeout(function() {
+                  if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+                }, 400);
+              }
+            }, 120);
+          } else {
+            if (percentEl) percentEl.textContent = percent + '%';
+          }
+        }
+      }, 25);
+    })();
+  </script>
+
+  <!-- 1. MINIMALIST LUXURY HEADER: OFFICIAL LOGO + DIRECT CALL / WA ICONS -->
+  <header class="site-nav">
+    <a href="#" class="brand-logo-wrap" title="Satyam Enterprises">
+      <img src="logo_transparent.png" alt="Satyam Enterprises Logo" class="brand-logo-img">
+      <div class="brand-text-block">
+        <span class="brand-nav-title">SATYAM ENTERPRISES</span>
+        <span class="brand-nav-sub">AHRAURA, CHUNAR</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <!-- Direct Call Button (tel:7905226563) -->
+      <a href="tel:7905226563" class="action-icon-circle btn-call-action" title="Call Satyam Enterprises at 7905226563" aria-label="Call 7905226563">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+
+      <!-- WhatsApp Button -->
+      <a href="https://wa.me/917905226563" target="_blank" rel="noopener" class="action-icon-circle btn-wa-action" title="WhatsApp Message" aria-label="Direct WhatsApp Message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.17-.48-.3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. PINNED 3D STONE CUTTING EXPERIENCE (SCROLL DRIVEN) -->
+  <section class="hero-scroll-container" id="hero">
+    <div class="sticky-canvas-wrapper">
+      <div id="canvas-container"></div>
+
+      <!-- Clean Minimal Scroll Indicator -->
+      <div class="hero-scroll-cue" id="hero-scroll-cue">
+        <div class="scroll-mouse-anim">
+          <span class="scroll-dot"></span>
+        </div>
+        <span>Scroll to Cut Granite</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CAPABILITIES: EXACTLY 4 CARDS, REAL FACTORY PHOTOS, 1 LINE PER CARD -->
+  <section class="capabilities-section" id="capabilities">
+    <div class="section-header-wrap">
+      <div>
+        <span class="section-eyebrow">Production Capabilities</span>
+        <h2 class="section-title">Architectural Stone Processing</h2>
+      </div>
+      <p class="section-desc-note">
+        Direct quarry extraction to precision diamond slicing and temple carving in the historic Chunar sandstone belt.
+      </p>
+    </div>
+
+    <div class="capabilities-grid" id="capabilities-grid">
+      
+      <!-- Card 1: Industrial Stone Cutting (3D Animated Diagram) -->
+      <div class="capability-card">
+        <div class="cap-3d-wrapper" id="cap-3d-cutting" data-diagram-id="cutting">
+          <span class="cap-3d-badge">Diamond Saw</span>
+        </div>
+        <div class="cap-content-body">
+          <h3 class="cap-title">Industrial Stone Cutting</h3>
+          <p class="cap-statement">Bridge sawing & block slicing up to 35 tons.</p>
+          <div class="cap-cta-row">
+            <a href="#contact" class="cap-cta-link">
+              <span>Inquire Cutting</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Polishing (3D Animated Diagram) -->
+      <div class="capability-card">
+        <div class="cap-3d-wrapper" id="cap-3d-polishing" data-diagram-id="polishing">
+          <span class="cap-3d-badge">Polishing Head</span>
+        </div>
+        <div class="cap-content-body">
+          <h3 class="cap-title">Polishing</h3>
+          <p class="cap-statement">Honed paving to mirror-gloss buffing.</p>
+          <div class="cap-cta-row">
+            <a href="#contact" class="cap-cta-link">
+              <span>Inquire Polishing</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Architectural & Temple Carving (3D Animated Diagram) -->
+      <div class="capability-card">
+        <div class="cap-3d-wrapper" id="cap-3d-carving" data-diagram-id="carving">
+          <span class="cap-3d-badge">Temple Carving</span>
+        </div>
+        <div class="cap-content-body">
+          <h3 class="cap-title">Architectural & Temple Carving</h3>
+          <p class="cap-statement">Mandir pillars, pierced jalis & stone relief.</p>
+          <div class="cap-cta-row">
+            <a href="#contact" class="cap-cta-link">
+              <span>Inquire Carving</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Commercial Job Work (3D Animated Diagram) -->
+      <div class="capability-card">
+        <div class="cap-3d-wrapper" id="cap-3d-jobwork" data-diagram-id="jobwork">
+          <span class="cap-3d-badge">Gantry Logistics</span>
+        </div>
+        <div class="cap-content-body">
+          <h3 class="cap-title">Commercial Job Work</h3>
+          <p class="cap-statement">Contract block dressing & site logistics.</p>
+          <div class="cap-cta-row">
+            <a href="#contact" class="cap-cta-link">
+              <span>Inquire Job Work</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. WORKS ARCHIVE: AUTO-SCROLLING MARQUEE OF ALL 11 REAL PROJECT PHOTOS -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-top-bar">
+      <div>
+        <span class="section-eyebrow">Works Archive</span>
+        <h2 class="section-title">Factory & Field Portfolio</h2>
+      </div>
+    </div>
+
+    <!-- Infinite Auto-Scrolling Marquee Track -->
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carousel-track">
+        <!-- Rendered dynamically from site-config.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CHUNAR SANDSTONE ENGINEERING SPECIFICATIONS -->
+  <section class="specs-section" id="specs">
+    <div class="specs-inner">
+      <div class="spec-card">
+        <div class="spec-value">> 140 MPa</div>
+        <div class="spec-title">Compressive Strength</div>
+        <p class="spec-body">High-density quartz grain structural sandstone engineered for multi-century temple plinths and colossal load-bearing columns.</p>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-value">< 1.2 %</div>
+        <div class="spec-title">Water Absorption</div>
+        <p class="spec-body">Ultra-low porosity ensuring complete resistance to seasonal frost weathering, acid rain, and environmental efflorescence.</p>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-value">± 0.5 mm</div>
+        <div class="spec-title">Machining Tolerance</div>
+        <p class="spec-body">Diamond bridge saw calibrated sizing guaranteeing seamless architectural dry-stack joints and monolithic temple stone alignment.</p>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-value">35 Tons</div>
+        <div class="spec-title">Single Block Capacity</div>
+        <p class="spec-body">Heavy gantry logistics capable of dressing and slicing monolithic boulders for monument foundations and sanctum pavilions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REGISTERED PLANT & OFFICE MEGA FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-container">
+      
+      <!-- Top Mega Brand Banner -->
+      <div class="footer-masthead">
+        <div class="footer-brand-lockup">
+          <img src="logo_transparent.png" alt="Satyam Enterprises" class="footer-logo-img">
+          <div class="footer-wordmark">SATYAM ENTERPRISES</div>
+        </div>
+
+        <div class="footer-action-pills">
+          <!-- Direct Call Button -->
+          <a href="tel:7905226563" class="footer-pill-btn pill-call-theme" title="Call 7905226563">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call 7905226563</span>
+          </a>
+
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/917905226563" target="_blank" rel="noopener" class="footer-pill-btn pill-wa-theme" title="WhatsApp Message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.17-.48-.3"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-Column Structured Architecture Grid -->
+      <div class="footer-columns-grid">
+        
+        <!-- Col 1: Official Credentials -->
+        <div>
+          <h4 class="footer-col-heading">Enterprise Entity</h4>
+          <p class="footer-body-text">
+            Industrial stone manufacturer specializing in dimensional diamond saw cutting, calibrated surface polishing, and heritage temple relief carving.
+          </p>
+          <div class="footer-tag-badge">GSTIN: 09AFWFS5144L1Z2</div>
+          <div class="footer-tag-badge" style="color:#cbd5e1;">State Code: 09 (Uttar Pradesh)</div>
+        </div>
+
+        <!-- Col 2: Plant & Registered Office -->
+        <div>
+          <h4 class="footer-col-heading">Registered Office & Plant</h4>
+          <p class="footer-body-text" id="footer-address">
+            Gram - Sonpur, Khata No. - 00135, Plot No. - 146,<br>
+            Ahraura, Chunar, Mirzapur,<br>
+            Uttar Pradesh - 231301
+          </p>
+          <div style="font-size:12px; color:#8e857d; margin-top:8px;">
+            Region: Chunar & Mirzapur Industrial Stone Belt
+          </div>
+        </div>
+
+        <!-- Col 3: Operations -->
+        <div>
+          <h4 class="footer-col-heading">Core Operations</h4>
+          <ul class="footer-link-list">
+            <li>Heavy Diamond Block Slicing</li>
+            <li>Calibrated Architectural Honing & Polish</li>
+            <li>Traditional Mandir Pillar & Jali Carving</li>
+            <li>Turnkey Job Work for Contractors</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Plant Hours & Inquiries -->
+        <div>
+          <h4 class="footer-col-heading">Plant Inquiries</h4>
+          <p class="footer-body-text">
+            Hours:<br>
+            Monday – Saturday: 8:00 AM – 7:30 PM<br>
+            Sunday: By Appointment
+          </p>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:10px;">
+            Email: <a href="mailto:satyamentm2p@gmail.com" style="color:#f59e0b; text-decoration:none;">satyamentm2p@gmail.com</a>
+          </div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:6px;">
+            Direct: <a href="tel:7905226563" style="color:#ffffff; text-decoration:none; font-weight:700;">+91 79052 26563</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Legal -->
+      <div class="footer-legal-bar">
+        <div>© 2026 SATYAM ENTERPRISES. All Rights Reserved.</div>
+        <div>Temple Stone Manufacturer • Cutting • Polishing • Carving • Job Work</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- 7. FLOATING ACTION DOCK (MOBILE PHONES) -->
+  <div class="floating-action-dock">
+    <a href="tel:7905226563" class="dock-fab-btn fab-call" title="Call 7905226563" aria-label="Direct Phone Call">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a href="https://wa.me/917905226563" target="_blank" rel="noopener" class="dock-fab-btn fab-wa" title="WhatsApp Message" aria-label="Direct WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.17-.48-.3"/></svg>
+    </a>
+  </div>
+
+  <!-- 8. FULLSCREEN LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <img id="lightbox-zoom-img" class="lightbox-target-img" src="" alt="Work Detail">
+      <div class="lightbox-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <h3 id="lightbox-zoom-title" style="font-family:var(--font-display); font-size:19px; font-weight:700; color:#ffffff;"></h3>
+          <span id="lightbox-zoom-category" style="background:#823b26; color:#fff; font-size:11px; padding:4px 10px; border-radius:4px; font-weight:700;"></span>
+        </div>
+        <p id="lightbox-zoom-caption" style="font-size:13.5px; color:#cbd5e1; line-height:1.55; margin-bottom:20px;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; gap:12px;">
+            <a href="tel:7905226563" class="action-icon-circle btn-call-action" title="Call Regarding this Stone">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="https://wa.me/917905226563" target="_blank" rel="noopener" class="action-icon-circle btn-wa-action" title="WhatsApp Inquiry">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.17-.48-.3"/></svg>
+            </a>
+          </div>
+          <button onclick="closeLightbox()" style="background:#282420; color:#fff; border:1px solid #4a3e35; padding:8px 18px; border-radius:6px; cursor:pointer; font-weight:600; font-size:12px;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // 1. Setup Infinite Marquee Carousel with All 11 Real Project Photos (Clean Image-Only Slides)
+    function setupCarousel(items) {
+      const track = document.getElementById('carousel-track');
+      if (!track) return;
+
+      // Duplicate list for seamless infinite loop
+      const list = [...items, ...items];
+      track.innerHTML = list.map(item => `
+        <div class="carousel-slide-item" onclick='openLightbox(${JSON.stringify(item)})' title="${item.title}">
+          <img src="${item.thumbnail}" alt="${item.title}" class="slide-media" loading="lazy">
+        </div>
+      `).join('');
+    }
+
+    // Lightbox modal functions
+    function openLightbox(item) {
+      document.getElementById('lightbox-zoom-img').src = item.image;
+      document.getElementById('lightbox-zoom-title').innerText = item.title;
+      document.getElementById('lightbox-zoom-category').innerText = item.category;
+      document.getElementById('lightbox-zoom-caption').innerText = item.caption;
+      document.getElementById('lightbox-modal').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('active');
+    }
+
+    // Load site config and initialize
+    async function loadData() {
+      let config = null;
+      try {
+        const res = await fetch('site-config.json');
+        if (res.ok) config = await res.json();
+      } catch (err) {
+        console.warn('Using local fallback', err);
+      }
+
+      if (window.Capability3DManager) {
+        new Capability3DManager();
+      }
+
+      const gallery = (config && config.gallery) ? config.gallery : [
+        { id: 1, title: "Raw Sandstone Blocks Yard", category: "Raw Blocks", stone: "Chunar Pink Sandstone", thumbnail: "thumbnails/satyam_enterprises_01.jpg", image: "images/satyam_enterprises_01.jpg", caption: "Quarried monolithic sandstone blocks ready for dimensional bridge saw cutting at Sonpur yard." },
+        { id: 2, title: "Carved Temple Jali Panel", category: "Temple Carving", stone: "Mirzapur Red Sandstone", thumbnail: "thumbnails/satyam_enterprises_02.jpg", image: "images/satyam_enterprises_02.jpg", caption: "Ornate pierced sandstone jali window screen crafted for natural ventilation and architectural aesthetics." },
+        { id: 3, title: "Turned Temple Pillar Section", category: "Temple Carving", stone: "Fine Grain Chunar Stone", thumbnail: "thumbnails/satyam_enterprises_03.jpg", image: "images/satyam_enterprises_03.jpg", caption: "Turned and chiseled temple column segment with traditional architectural stepped motifs." },
+        { id: 4, title: "Heavy Bridge Saw Cutting Monolith", category: "Machinery & Cutting", stone: "Industrial Grade Sandstone", thumbnail: "thumbnails/satyam_enterprises_04.jpg", image: "images/satyam_enterprises_04.jpg", caption: "High-powered diamond circular blade slicing multi-ton stone with continuous water cooling spray." },
+        { id: 5, title: "Multi-Blade Gang Saw Processing", category: "Machinery & Cutting", stone: "Mirzapur Sandstone Block", thumbnail: "thumbnails/satyam_enterprises_05.jpg", image: "images/satyam_enterprises_05.jpg", caption: "Simultaneous multi-slab slicing station converting monolithic blocks into uniform architectural slabs." },
+        { id: 6, title: "Sculptural Mandir Arch Element", category: "Temple Carving", stone: "Chunar Heritage Stone", thumbnail: "thumbnails/satyam_enterprises_06.jpg", image: "images/satyam_enterprises_06.jpg", caption: "Architectural arch keystone detail for temple doorway entrance." },
+        { id: 7, title: "Calibrated & Polished Slabs Inventory", category: "Polished Slabs", stone: "Chunar Polished Sandstone", thumbnail: "thumbnails/satyam_enterprises_07.jpg", image: "images/satyam_enterprises_07.jpg", caption: "Finished honed and polished sandstone slabs systematically stacked for dispatch to project sites." },
+        { id: 8, title: "Factory Cutting Bay & Gantry System", category: "Machinery & Cutting", stone: "Heavy Structural Blocks", thumbnail: "thumbnails/satyam_enterprises_08.jpg", image: "images/satyam_enterprises_08.jpg", caption: "Heavy industrial gantry and cutting bay designed for high-capacity continuous stone production." },
+        { id: 9, title: "Architectural Foundation & Cladding Stone", category: "Polished Slabs", stone: "Weather-Proof Chunar Stone", thumbnail: "thumbnails/satyam_enterprises_09.jpg", image: "images/satyam_enterprises_09.jpg", caption: "Dressed and chamfered stone blocks engineered for high-load temple plinths and exterior cladding." },
+        { id: 10, title: "Overhead Heavy Crane Operations", category: "Raw Blocks", stone: "Quarry Raw Boulders", thumbnail: "thumbnails/satyam_enterprises_10.jpg", image: "images/satyam_enterprises_10.jpg", caption: "Safe handling and positioning of massive rough quarry blocks onto the automated cutting beds." },
+        { id: 11, title: "Carved Temple Column Capital", category: "Temple Carving", stone: "Fine Chunar Sandstone", thumbnail: "thumbnails/satyam_enterprises_11.jpg", image: "images/satyam_enterprises_11.jpg", caption: "Fluted column capital with stepped cornices ready for assembly in temple mandapa pavilion." }
+      ];
+
+      setupCarousel(gallery);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const scrollTarget = urlParams.get('scroll');
+      if (scrollTarget) {
+        const el = document.getElementById(scrollTarget);
+        if (el) el.scrollIntoView();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadData);
+  </script>
+</body>
+</html>

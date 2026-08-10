@@ -1,0 +1,192 @@
+{
+  "site": {
+    "companyName": "SATYAM ENTERPRISES",
+    "shortName": "Satyam",
+    "tagline": "MANUFACTURER • CUTTING • POLISHING • CARVING",
+    "specialty": "Specialist in Temples Stone & Job Work",
+    "regionBadge": "Chunar & Mirzapur Industrial Stone Belt",
+    "established": "Ahraura, Mirzapur, UP",
+    "logoUrl": "images/logo.png",
+    "letterheadUrl": "images/letterhead.png"
+  },
+  "contact": {
+    "primaryPhone": "7905226563",
+    "formattedPrimaryPhone": "+91 79052 26563",
+    "secondaryPhone": "9889827894",
+    "formattedSecondaryPhone": "+91 98898 27894",
+    "whatsapp": "917905226563",
+    "email": "satyamentm2p@gmail.com",
+    "gstin": "09AFWFS5144L1Z2",
+    "stateCode": "09",
+    "address": {
+      "gram": "Gram - Sonpur",
+      "khataNo": "00135",
+      "plotNo": "146",
+      "locality": "Ahraura, Chunar",
+      "district": "Mirzapur",
+      "state": "Uttar Pradesh",
+      "pincode": "231301",
+      "fullAddress": "Gram - Sonpur, Khata No. - 00135, Plot No. - 146, Ahraura, Chunar, Mirzapur, U.P. - 231301"
+    },
+    "workingHours": "Mon – Sat: 8:00 AM – 7:30 PM"
+  },
+  "hero3D": {
+    "companyTitle": "SATYAM ENTERPRISES",
+    "selectedMachinery": "bridge-saw",
+    "machineryOptions": [
+      {
+        "id": "bridge-saw",
+        "name": "Heavy Diamond Bridge Saw (1800mm)",
+        "specs": "55kW Motor • 1450 RPM • 650mm Depth • High-Pressure Coolant"
+      },
+      {
+        "id": "gang-saw",
+        "name": "Multi-Blade Diamond Gang Saw",
+        "specs": "Multi-Slab Simultaneous Slicing • 35-Ton Block Capacity"
+      },
+      {
+        "id": "cnc-5axis",
+        "name": "5-Axis Heavy CNC Stone Center",
+        "specs": "Articulated Spindle • Digital Laser Collimator • Bevel & Profiling"
+      }
+    ],
+    "specs": {
+      "cuttingBladeDiameter": "1800 mm Diamond Disc",
+      "bladeRPM": 1450,
+      "coolingSystem": "High-Pressure Dual Water Jet",
+      "maxBlockWeight": "35 Metric Tons",
+      "tolerance": "± 0.5 mm Dimensional Accuracy"
+    }
+  },
+  "offerings": [
+    {
+      "id": "cutting",
+      "title": "Industrial Stone Cutting",
+      "badge": "Heavy Duty Machinery",
+      "summary": "High-precision diamond bridge sawing & gang saw block slicing up to 35 tons.",
+      "features": ["Single & Multi-blade diamond block cutters", "Blocks up to 10 feet length", "Slicing from 20mm to 300mm+"]
+    },
+    {
+      "id": "polishing",
+      "title": "Architectural Polishing",
+      "badge": "Calibrated Finishes",
+      "summary": "Calibrated surface finishes from slip-resistant honed paving to mirror-gloss buff.",
+      "features": ["Honed non-slip architectural textures", "High-density mirror polishing", "Sandblasted & flamed treatments"]
+    },
+    {
+      "id": "carving",
+      "title": "Architectural & Temple Carving",
+      "badge": "Master Stonework",
+      "summary": "Custom architectural relief, ornate mandir pillars, and perforated jali screens.",
+      "features": ["Ornate temple pillars & fluted capitals", "Perforated sandstone jali panels", "Mandir shikhar & architectural cornices"]
+    },
+    {
+      "id": "job-work",
+      "title": "Commercial Job Work",
+      "badge": "Turnkey Processing",
+      "summary": "Turnkey contract manufacturing, custom block dressing, and direct site logistics.",
+      "features": ["B2B volume processing for contractors", "Quarry-to-site certified sorting", "On-site dimensional labeling & crated transit"]
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "title": "Raw Sandstone Blocks Yard",
+      "category": "Raw Blocks",
+      "thumbnail": "thumbnails/satyam_enterprises_01.jpg",
+      "image": "images/satyam_enterprises_01.jpg",
+      "caption": "Quarried monolithic sandstone blocks ready for dimensional bridge saw cutting at Sonpur yard.",
+      "stone": "Chunar Pink Sandstone"
+    },
+    {
+      "id": 2,
+      "title": "Carved Temple Jali Panel",
+      "category": "Temple Carving",
+      "thumbnail": "thumbnails/satyam_enterprises_02.jpg",
+      "image": "images/satyam_enterprises_02.jpg",
+      "caption": "Ornate pierced sandstone jali window screen crafted for natural ventilation and architectural aesthetics.",
+      "stone": "Mirzapur Red Sandstone"
+    },
+    {
+      "id": 3,
+      "title": "Turned Temple Pillar Section",
+      "category": "Temple Carving",
+      "thumbnail": "thumbnails/satyam_enterprises_03.jpg",
+      "image": "images/satyam_enterprises_03.jpg",
+      "caption": "Turned and chiseled temple column segment with traditional architectural stepped motifs.",
+      "stone": "Fine Grain Chunar Stone"
+    },
+    {
+      "id": 4,
+      "title": "Heavy Bridge Saw Cutting Monolith",
+      "category": "Machinery & Cutting",
+      "thumbnail": "thumbnails/satyam_enterprises_04.jpg",
+      "image": "images/satyam_enterprises_04.jpg",
+      "caption": "High-powered diamond circular blade slicing multi-ton stone with continuous water cooling spray.",
+      "stone": "Industrial Grade Sandstone"
+    },
+    {
+      "id": 5,
+      "title": "Multi-Blade Gang Saw Processing",
+      "category": "Machinery & Cutting",
+      "thumbnail": "thumbnails/satyam_enterprises_05.jpg",
+      "image": "images/satyam_enterprises_05.jpg",
+      "caption": "Simultaneous multi-slab slicing station converting monolithic blocks into uniform architectural slabs.",
+      "stone": "Mirzapur Sandstone Block"
+    },
+    {
+      "id": 6,
+      "title": "Sculptural Mandir Arch Element",
+      "category": "Temple Carving",
+      "thumbnail": "thumbnails/satyam_enterprises_06.jpg",
+      "image": "images/satyam_enterprises_06.jpg",
+      "caption": "Architectural arch keystone detail for temple doorway entrance.",
+      "stone": "Chunar Heritage Stone"
+    },
+    {
+      "id": 7,
+      "title": "Calibrated & Polished Slabs Inventory",
+      "category": "Polished Slabs",
+      "thumbnail": "thumbnails/satyam_enterprises_07.jpg",
+      "image": "images/satyam_enterprises_07.jpg",
+      "caption": "Finished honed and polished sandstone slabs systematically stacked for dispatch to project sites.",
+      "stone": "Chunar Polished Sandstone"
+    },
+    {
+      "id": 8,
+      "title": "Factory Cutting Bay & Gantry System",
+      "category": "Machinery & Cutting",
+      "thumbnail": "thumbnails/satyam_enterprises_08.jpg",
+      "image": "images/satyam_enterprises_08.jpg",
+      "caption": "Heavy industrial gantry and cutting bay designed for high-capacity continuous stone production.",
+      "stone": "Heavy Structural Blocks"
+    },
+    {
+      "id": 9,
+      "title": "Architectural Foundation & Cladding Stone",
+      "category": "Polished Slabs",
+      "thumbnail": "thumbnails/satyam_enterprises_09.jpg",
+      "image": "images/satyam_enterprises_09.jpg",
+      "caption": "Dressed and chamfered stone blocks engineered for high-load temple plinths and exterior cladding.",
+      "stone": "Weather-Proof Chunar Stone"
+    },
+    {
+      "id": 10,
+      "title": "Overhead Heavy Crane Operations",
+      "category": "Raw Blocks",
+      "thumbnail": "thumbnails/satyam_enterprises_10.jpg",
+      "image": "images/satyam_enterprises_10.jpg",
+      "caption": "Safe handling and positioning of massive rough quarry blocks onto the automated cutting beds.",
+      "stone": "Quarry Raw Boulders"
+    },
+    {
+      "id": 11,
+      "title": "Carved Temple Column Capital",
+      "category": "Temple Carving",
+      "thumbnail": "thumbnails/satyam_enterprises_11.jpg",
+      "image": "images/satyam_enterprises_11.jpg",
+      "caption": "Fluted column capital with stepped cornices ready for assembly in temple mandapa pavilion.",
+      "stone": "Fine Chunar Sandstone"
+    }
+  ]
+}
